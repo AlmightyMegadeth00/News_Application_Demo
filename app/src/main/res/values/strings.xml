@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SimpleSampleApp</string>
+    <string name="article_details_screen_published_at_text">Published at: %1$s</string>
+    <string name="article_details_screen_author_text">Author: %1$s</string>
+</resources>
