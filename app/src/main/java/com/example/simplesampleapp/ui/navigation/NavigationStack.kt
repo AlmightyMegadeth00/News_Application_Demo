@@ -18,13 +18,13 @@ import com.example.simplesampleapp.ui.presentation.NewsArticleListScreen
 fun NavigationStack(modifier: Modifier, navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Screen.ItemsListScreen.route
+        startDestination = Screens.NewsArticleListScreen.route
     ) {
-        composable(route = Screen.ItemsListScreen.route) {
+        composable(route = Screens.NewsArticleListScreen.route) {
             NewsArticleListScreen(navController = navController, modifier = modifier)
         }
         composable(
-            route = Screen.ItemDetailsScreen.route + "?text={text}",
+            route = Screens.ItemDetailsScreen.route + "?text={text}",
             arguments = listOf(
                 navArgument("news_item") {
                     type = NavType.ParcelableType(NewsArticleDto::class.java)

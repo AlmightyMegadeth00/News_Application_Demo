@@ -3,21 +3,15 @@ package com.hilt
 import com.example.simplesampleapp.data.DataRepository
 import com.example.simplesampleapp.data.DataRepositoryImpl
 import com.example.simplesampleapp.dependency_injection.AppModule
-import com.example.simplesampleapp.network.HeaderInterceptor
 import com.example.simplesampleapp.network.NewsArticleDto
 import com.example.simplesampleapp.network.NewsResponse
 import com.example.simplesampleapp.network.RestApiClient
-import com.example.simplesampleapp.network.RestApiClient.Companion.BASE_URL
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
 import io.mockk.coEvery
-import io.mockk.every
 import io.mockk.mockk
-import okhttp3.OkHttpClient
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 @Module

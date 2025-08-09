@@ -1,17 +1,12 @@
 package com.example.simplesampleapp.ui.presentation
 
+import android.annotation.SuppressLint
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.runtime.collectAsState
 import com.example.simplesampleapp.data.DataRepository
 import com.example.simplesampleapp.network.NewsResponse
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import io.mockk.coEvery
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.runningFold
-import kotlinx.coroutines.flow.toCollection
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions
@@ -46,31 +41,20 @@ class NewsArticleListScreenViewModelTest {
         Assertions.assertThat(test).isEqualTo("test_data")
     }
 
+    @SuppressLint("CheckResult")
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
-    fun viewModel_isLoading_state_is_being_collected_during_fetchArticlesList() = runTest {
+    fun viewModel_isLoading_replays_true_when_the_viewmodel_has_loaded_data() = runTest {
+        Assertions.assertThat(viewModel.isLoading.value).isEqualTo(false)
+        Assertions.assertThat(viewModel.isLoading.replayCache.isEmpty())
 
-        // start test
-        val test = dataRepository.getSomeData()
-        Assertions.assertThat(test).isEqualTo("test_data")
+        Assertions.assertThat(viewModel.newsArticlesList.value).isEqualTo(NewsResponse(emptyList()))
+
         viewModel.fetchArticlesList()
 
         advanceUntilIdle()
-        // we have emitted true and are fetching the articles, observers will need to recompose
-        // Assertions.assertThat(collectedStates.size).isEqualTo(2)
-        //Assertions.assertThat(collectedStates[0]).isEqualTo(false)
-        //Assertions.assertThat(collectedStates[1]).isEqualTo(true)
-        //Assertions.assertThat(collectedStates[2]).isEqualTo(false)
-        //Assertions.assertThat(viewModel.isLoading.replayCache.size).isEqualTo(3)
-        Assertions.assertThat(viewModel.isLoading.replayCache.contains(true)).isTrue
-
-        // Cancel the job to stop collecting states and let the test finish
-
-    }
-
-    @Test
-    fun viewModel_isLoading_equals_true_when_loading_data() = runTest {
         Assertions.assertThat(viewModel.isLoading.replayCache.contains(true))
+        Assertions.assertThat(viewModel.isLoading.value).isEqualTo(false)
     }
 
 }

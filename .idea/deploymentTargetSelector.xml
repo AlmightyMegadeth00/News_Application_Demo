@@ -8,10 +8,16 @@
       <SelectionState runConfigName="NewsArticleListScreenViewModelTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="viewModel_isLoading_state_is_being_collected_during_fetchArticlesList()">
+      <SelectionState runConfigName="useStandardTestDispatcherForCollection()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="DataRepositoryImplTest">
+      <SelectionState runConfigName="first_test()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="NavigationTest">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="Tests in 'com'">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

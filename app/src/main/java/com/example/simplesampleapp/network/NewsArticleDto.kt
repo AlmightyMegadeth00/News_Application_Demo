@@ -13,3 +13,7 @@ data class NewsArticleDto(
     val publishedAt: String,
     val content: String?
 ): Parcelable
+
+fun NewsArticleDto.updatedDescription(title:String?, description: String): NewsArticleDto {
+    return this.copy(title = title, description = description)
+}

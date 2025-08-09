@@ -109,4 +109,7 @@ dependencies {
     // Hilt testing dependencies
     androidTestImplementation(libs.hilt.testing)
     kspAndroidTest(libs.hilt.testing)
+
+    // Test androidx navigation
+    androidTestImplementation(libs.androidx.hilt.navigation.compose)
 }

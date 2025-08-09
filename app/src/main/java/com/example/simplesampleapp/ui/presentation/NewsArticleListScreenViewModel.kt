@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.simplesampleapp.data.DataRepository
 import com.example.simplesampleapp.network.NewsResponse
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -39,10 +40,9 @@ class NewsArticleListScreenViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _isLoading.value = true
-                // this will not likely be visible under normal network conditions without adding delay
+                // this will not be visible under normal network conditions
                 _newsApiResults.value = repository.getTheNews()
             } catch (e: Exception) {
-                throw IllegalStateException("Error fetching articles", e)
                 Log.e(TAG, "there was an error: ${e.message}")
             } finally {
                 _isLoading.value = false

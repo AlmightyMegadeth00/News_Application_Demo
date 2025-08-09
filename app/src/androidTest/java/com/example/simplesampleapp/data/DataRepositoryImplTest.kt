@@ -1,13 +1,9 @@
 package com.example.simplesampleapp.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.simplesampleapp.network.NewsArticleDto
-import com.example.simplesampleapp.network.NewsResponse
 import com.hilt.TestAppModule
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import io.mockk.coEvery
-import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions
 import org.junit.Before
